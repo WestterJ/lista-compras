@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-180.png">
-<meta name="apple-mobile-web-app-title" content="Lista de Compras">
+<meta name="apple-mobile-web-app-title" content="Compras">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #f3f5ef; color: #1c2b23; font: 18px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -21,7 +21,7 @@
   button { cursor: pointer; border: 1px solid #b9c6bd; background: #fff; color: #1d5c42; font-weight: 600; padding: 8px 14px; }
   button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #e8912d; outline-offset: 2px; }
   input, select { width: 100%; border: 1px solid #8fa096; background: #fff; color: inherit; padding: 8px 12px; }
-  #formulario { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+  #formulario { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 16px; }
   #formulario label:first-child { grid-column: 1 / -1; }
   #formulario label { font-size: 15px; font-weight: 600; min-width: 0; }
   #formulario button { background: #1d5c42; border-color: #1d5c42; color: #fff; align-self: end; }
@@ -76,7 +76,7 @@
     <button type="button" id="restaurarBackup">Restaurar backup</button>
   </div>
   <input type="file" id="arquivo" accept=".json,application/json" hidden>
-  Lista de Compras · V5
+  Lista de Compras · V6
 </footer>
 
 <script>
