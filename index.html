@@ -3,417 +3,236 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14532d">
 <title>Lista de Compras</title>
-<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1d5c42">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icone-192.png">
-<link rel="apple-touch-icon" href="icone-iphone-180.png">
+<link rel="apple-touch-icon" href="icone-180.png">
 <meta name="apple-mobile-web-app-title" content="Compras">
 <style>
-  :root {
-    color-scheme: light;
-    --fundo: #f3f5ef;
-    --papel: #ffffff;
-    --texto: #1b241d;
-    --suave: #55615a;
-    --linha: #d5dcd2;
-    --borda: #7b877e;
-    --verde: #14532d;
-    --vermelho: #a61b1b;
-  }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--fundo);
-    color: var(--texto);
-    font: 20px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  .miolo { max-width: 640px; margin: 0 auto; padding: 0 16px; }
-  header { background: var(--verde); color: #fff; padding: 20px 0; }
-  h1 { margin: 0; font-size: 28px; line-height: 1.2; }
-  #resumo { margin: 4px 0 0; }
-
-  form { padding: 20px 0 8px; display: grid; gap: 12px; }
-  label { display: block; font-weight: 600; margin-bottom: 4px; }
-  input[type=text], select {
-    width: 100%;
-    min-height: 56px;
-    padding: 8px 14px;
-    font: inherit;
-    color: inherit;
-    background: var(--papel);
-    border: 2px solid var(--borda);
-    border-radius: 10px;
-  }
-  button { font: inherit; font-weight: 700; cursor: pointer; border-radius: 10px; min-height: 56px; }
-  .principal { background: var(--verde); color: #fff; border: 0; font-size: 22px; min-height: 60px; }
-  :focus-visible { outline: 4px solid #e39a16; outline-offset: 2px; }
-
-  h2 { font-size: 20px; margin: 24px 0 8px; color: var(--verde); }
-  h2.abre { margin: 12px 0 4px; }
-  h2 button {
-    width: 100%; padding: 8px 4px; background: none; border: 0; color: inherit; text-align: left;
-    display: flex; align-items: center; gap: 12px;
-  }
-  h2 button::before {
-    content: ""; flex: none; width: 11px; height: 11px; margin: 0 4px;
-    border: solid; border-width: 0 3px 3px 0; transform: rotate(-45deg);
-  }
-  h2 button[aria-expanded=true]::before { transform: translateY(-3px) rotate(45deg); }
-  ul { list-style: none; margin: 0; padding: 0; background: var(--papel); border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; }
-  li { display: flex; align-items: stretch; }
-  li + li { border-top: 1px solid var(--linha); }
-  li label {
-    flex: 1; min-width: 0; margin: 0; padding: 14px;
-    display: flex; align-items: center; gap: 14px;
-    min-height: 64px; font-weight: 500; font-size: 21px; cursor: pointer;
-  }
-  li label span { min-width: 0; overflow-wrap: anywhere; }
-  li input { width: 30px; height: 30px; flex: none; margin: 0; accent-color: var(--verde); }
-  li.comprado span { text-decoration: line-through; color: var(--suave); }
-  .apagar { flex: none; background: none; border: 0; color: var(--vermelho); font-size: 18px; padding: 0 16px; }
-  li :focus-visible { outline-offset: -4px; }
-
-  .secundario { width: 100%; margin-top: 12px; background: var(--papel); color: var(--vermelho); border: 2px solid var(--vermelho); }
-  .neutro { color: var(--verde); border-color: var(--verde); }
-  dialog {
-    width: calc(100% - 32px); max-width: 420px; padding: 20px;
-    color: var(--texto); background: var(--papel); border: 0; border-radius: 14px;
-  }
-  dialog::backdrop { background: rgba(0, 0, 0, .55); }
-  dialog p { margin: 0 0 8px; font-size: 21px; font-weight: 600; }
-  dialog .perigo { background: var(--vermelho); color: #fff; }
-  #vazio { text-align: center; color: var(--suave); padding: 28px 12px; margin: 0; }
-  #alerta { background: #fff1cf; border: 2px solid #b47a10; border-radius: 10px; padding: 12px; margin: 16px 0 0; }
-  footer.miolo { text-align: center; color: var(--suave); font-size: 18px; padding-top: 32px; padding-bottom: 110px; }
-  footer button { font-size: 20px; }
-  footer p { margin: 20px 0 0; }
-
-  #aviso {
-    position: fixed; left: 12px; right: 12px; bottom: 12px;
-    max-width: 616px; margin: 0 auto; padding: 8px 8px 8px 16px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    background: #1b241d; color: #fff; border-radius: 12px;
-  }
-  #aviso span { min-width: 0; overflow-wrap: anywhere; }
-  #aviso button { flex: none; background: #fff; color: #1b241d; border: 0; padding: 0 18px; }
+  body { margin: 0; background: #f3f5ef; color: #1c2b23; font: 18px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background: #1d5c42; color: #fff; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; }
+  header > div, main, footer { max-width: 620px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 24px; }
+  #resumo { margin: 2px 0 0; font-size: 16px; color: #d7eadf; }
+  main { padding: 16px; }
+  button, input, select { font: inherit; min-height: 50px; border-radius: 10px; }
+  button { cursor: pointer; border: 1px solid #b9c6bd; background: #fff; color: #1d5c42; font-weight: 600; padding: 8px 14px; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #e8912d; outline-offset: 2px; }
+  input, select { width: 100%; border: 1px solid #8fa096; background: #fff; color: inherit; padding: 8px 12px; }
+  #formulario { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 16px; }
+  #formulario label:first-child { grid-column: 1 / -1; }
+  #formulario label { font-size: 15px; font-weight: 600; min-width: 0; }
+  #formulario button { background: #1d5c42; border-color: #1d5c42; color: #fff; align-self: end; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+  .acoes button { flex: 1 1 150px; }
+  section { background: #fff; border: 1px solid #d9e0d8; border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+  h2 { margin: 0; font-size: 18px; }
+  .categoria { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; border-radius: 0; text-align: left; font-weight: 700; background: #e6eee6; }
+  .categoria .nome { flex: 1; }
+  .categoria .faltam { font-size: 15px; font-weight: 500; color: #405348; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; align-items: center; border-top: 1px solid #e6ebe4; }
+  li label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 54px; cursor: pointer; overflow-wrap: anywhere; }
+  li label span { min-width: 0; }
+  li input { flex: none; width: 26px; height: 26px; min-height: 0; accent-color: #1d5c42; }
+  li.comprado label span { text-decoration: line-through; color: #5d6b62; }
+  li button { border: 0; background: none; color: #a33a22; font-size: 16px; }
+  #vazio { text-align: center; padding: 28px 12px; color: #405348; }
+  footer { padding: 8px 16px calc(28px + env(safe-area-inset-bottom)); text-align: center; font-size: 15px; color: #405348; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
+<header><div>
+  <h1>Lista de Compras</h1>
+  <p id="resumo" aria-live="polite"></p>
+</div></header>
 
-<header>
-  <div class="miolo">
-    <h1>Lista de Compras</h1>
-    <p id="resumo" aria-live="polite"></p>
-  </div>
-</header>
-
-<main class="miolo">
-  <p id="alerta" role="alert" hidden>Este navegador não está deixando guardar a lista. Ela pode sumir quando você fechar a página.</p>
-
-  <form id="formulario" autocomplete="off">
-    <div>
-      <label for="nome">O que falta comprar?</label>
-      <input type="text" id="nome" maxlength="80" placeholder="Ex.: 2 kg de arroz" enterkeyhint="done">
-    </div>
-    <div>
-      <label for="categoria">Categoria</label>
+<main>
+  <form id="formulario">
+    <label>Item
+      <input id="nome" type="text" maxlength="80" placeholder="Ex.: arroz" autocomplete="off" enterkeyhint="done">
+    </label>
+    <label>Categoria
       <select id="categoria"></select>
-    </div>
-    <button class="principal" type="submit">Adicionar</button>
+    </label>
+    <button type="submit">Adicionar</button>
   </form>
 
+  <div class="acoes" id="acoes">
+    <button type="button" id="ocultar"></button>
+    <button type="button" id="limpar">Limpar comprados</button>
+  </div>
+
+  <p id="vazio"></p>
   <div id="lista"></div>
 </main>
 
-<footer class="miolo">
-  <button type="button" class="secundario neutro" id="fazerBackup">Fazer backup</button>
-  <button type="button" class="secundario neutro" id="restaurarBackup">Restaurar backup</button>
-  <input type="file" id="arquivoBackup" aria-label="Arquivo de backup" hidden>
-  <p>Lista de Compras · V5</p>
+<footer>
+  <div class="acoes">
+    <button type="button" id="fazerBackup">Fazer backup</button>
+    <button type="button" id="restaurarBackup">Restaurar backup</button>
+  </div>
+  <input type="file" id="arquivo" accept=".json,application/json" hidden>
+  Lista de Compras · V6
 </footer>
 
-<dialog id="confirmacao" aria-labelledby="pergunta">
-  <p id="pergunta"></p>
-  <button type="button" class="secundario neutro" id="botaoNao" autofocus>Cancelar</button>
-  <button type="button" class="secundario perigo" id="botaoSim"></button>
-</dialog>
-
-<div id="aviso" role="status" hidden>
-  <span id="avisoTexto"></span>
-  <button type="button" id="desfazer">Desfazer</button>
-</div>
-
 <script>
-// ===== Configuração =====
+// Nome da "gaveta" onde a lista fica guardada neste navegador
+const GAVETA = "lista-compras-guia";
 const CATEGORIAS = ["Hortifrúti", "Mercearia", "Açougue", "Laticínios", "Padaria", "Limpeza", "Higiene", "Outros"];
-const CHAVE = "lista-compras-familia"; // nome da "gaveta" onde a lista fica guardada no navegador
-
 const $ = id => document.getElementById(id);
-const CHAVE_FECHADAS = "lista-compras-familia-fechadas"; // guarda quais categorias estão fechadas
-let itens = carregar(CHAVE);
-let fechadas = carregar(CHAVE_FECHADAS);
-let ocultarComprados = false; // volta a mostrar sempre que o app é aberto
-let antesDeApagar = null;
-let relogio;
 
-// ===== Guardar e ler os dados =====
-function carregar(chave) {
-  try {
-    const dados = JSON.parse(localStorage.getItem(chave));
-    return Array.isArray(dados) ? dados : [];
-  } catch (erro) {
-    return [];
-  }
+let dados = carregar();
+
+function vazio() { return { itens: [], fechadas: [], ocultar: false }; }
+
+// Confere os dados antes de usar, tanto os guardados quanto os de um backup
+function conferir(d) {
+  if (!d || !Array.isArray(d.itens)) return null;
+  return {
+    itens: d.itens.filter(i => i && typeof i.nome === "string" && i.nome.trim()).map(i => ({
+      nome: i.nome.trim().slice(0, 80),
+      categoria: CATEGORIAS.includes(i.categoria) ? i.categoria : "Outros",
+      comprado: i.comprado === true
+    })),
+    fechadas: Array.isArray(d.fechadas) ? d.fechadas.filter(c => CATEGORIAS.includes(c)) : [],
+    ocultar: d.ocultar === true
+  };
+}
+
+function carregar() {
+  try { return conferir(JSON.parse(localStorage.getItem(GAVETA))) || vazio(); }
+  catch (e) { return vazio(); }
 }
 
 function salvar() {
-  try {
-    localStorage.setItem(CHAVE, JSON.stringify(itens));
-    localStorage.setItem(CHAVE_FECHADAS, JSON.stringify(fechadas));
-    $("alerta").hidden = true;
-  } catch (erro) {
-    $("alerta").hidden = false;
-  }
-}
-
-function atualizar() {
-  salvar();
-  desenhar();
-}
-
-// ===== Mostrar a lista na tela =====
-function criar(tag, texto, classe) {
-  const el = document.createElement(tag);
-  if (texto) el.textContent = texto;
-  if (classe) el.className = classe;
-  return el;
-}
-
-function linha(item) {
-  const li = criar("li", "", item.comprado ? "comprado" : "");
-  const rotulo = criar("label");
-  const caixa = criar("input");
-  caixa.type = "checkbox";
-  caixa.checked = item.comprado;
-  caixa.onchange = () => { item.comprado = caixa.checked; esconderAviso(); atualizar(); };
-  rotulo.append(caixa, criar("span", item.nome));
-
-  const apagar = criar("button", "Apagar", "apagar");
-  apagar.type = "button";
-  apagar.setAttribute("aria-label", "Apagar " + item.nome);
-  apagar.onclick = () => remover(i => i.id === item.id, "Apagado: " + item.nome);
-
-  li.append(rotulo, apagar);
-  return li;
-}
-
-function grupo(titulo, lista) {
-  const secao = criar("section");
-  const ul = criar("ul");
-  ul.append(...lista.map(linha));
-  secao.append(criar("h2", titulo), ul);
-  return secao;
-}
-
-// Categoria que abre e fecha ao tocar no nome
-function grupoCategoria(categoria, lista) {
-  const secao = grupo("", lista);
-  const titulo = secao.querySelector("h2");
-  const ul = secao.querySelector("ul");
-  const botao = criar("button", categoria + " (" + lista.length + ")");
-  botao.type = "button";
-  const mostrar = () => {
-    const fechada = fechadas.includes(categoria);
-    ul.hidden = fechada;
-    botao.setAttribute("aria-expanded", String(!fechada));
-  };
-  botao.onclick = () => {
-    fechadas = fechadas.includes(categoria)
-      ? fechadas.filter(c => c !== categoria)
-      : [...fechadas, categoria];
-    salvar();
-    mostrar();
-  };
-  titulo.className = "abre";
-  titulo.append(botao);
+  try { localStorage.setItem(GAVETA, JSON.stringify(dados)); }
+  catch (e) { alert("Não consegui guardar a lista neste navegador. Confira se você não está numa janela anônima."); }
   mostrar();
-  return secao;
 }
 
-function desenhar() {
-  const area = $("lista");
-  const faltam = itens.filter(i => !i.comprado);
-  const comprados = itens.filter(i => i.comprado);
-  area.replaceChildren();
+function mostrar() {
+  const comprados = dados.itens.filter(i => i.comprado).length;
+  const faltam = dados.itens.length - comprados;
+  $("resumo").textContent = !dados.itens.length ? "Nenhum item ainda"
+    : faltam ? `${faltam} para comprar, ${comprados} no carrinho` : "Tudo comprado";
+  $("acoes").hidden = !comprados;
+  $("ocultar").textContent = dados.ocultar ? "Mostrar comprados" : "Ocultar comprados";
+  $("lista").replaceChildren();
 
-  for (const categoria of CATEGORIAS) {
-    const daCategoria = faltam.filter(i => i.categoria === categoria);
-    if (daCategoria.length) area.append(grupoCategoria(categoria, daCategoria));
-  }
+  for (const cat of CATEGORIAS) {
+    const todos = dados.itens.filter(i => i.categoria === cat);
+    const visiveis = dados.ocultar ? todos.filter(i => !i.comprado) : todos;
+    if (!visiveis.length) continue;
+    const fechada = dados.fechadas.includes(cat);
+    const pendentes = todos.filter(i => !i.comprado).length;
 
-  if (comprados.length) {
-    const secao = grupo("Já comprados (" + comprados.length + ")", comprados);
-    const listaComprados = secao.querySelector("ul");
-    const ocultar = criar("button", "", "secundario neutro");
-    ocultar.type = "button";
-    const mostrar = () => {
-      listaComprados.hidden = ocultarComprados;
-      ocultar.textContent = ocultarComprados ? "Mostrar comprados" : "Ocultar comprados";
+    const secao = document.createElement("section");
+    const titulo = document.createElement("h2");
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "categoria";
+    botao.setAttribute("aria-expanded", String(!fechada));
+    for (const [classe, texto] of [["seta", fechada ? "▸" : "▾"], ["nome", cat],
+      ["faltam", pendentes === 0 ? "completo" : pendentes === 1 ? "falta 1" : `faltam ${pendentes}`]]) {
+      const s = document.createElement("span");
+      s.className = classe;
+      s.textContent = texto;
+      if (classe === "seta") s.setAttribute("aria-hidden", "true");
+      botao.append(s);
+    }
+    botao.onclick = () => {
+      dados.fechadas = fechada ? dados.fechadas.filter(c => c !== cat) : [...dados.fechadas, cat];
+      salvar();
     };
-    ocultar.onclick = () => { ocultarComprados = !ocultarComprados; mostrar(); };
-    mostrar();
+    titulo.append(botao);
+    secao.append(titulo);
 
-    const limpar = criar("button", "Limpar comprados", "secundario");
-    limpar.type = "button";
-    limpar.onclick = () => {
-      perguntar(comprados.length === 1
-        ? "Tirar da lista 1 item comprado?"
-        : "Tirar da lista " + comprados.length + " itens comprados?",
-        "Sim, limpar",
-        () => remover(i => i.comprado, "Itens comprados apagados"));
-    };
-    secao.append(ocultar, limpar);
-    area.append(secao);
+    if (!fechada) {
+      const ul = document.createElement("ul");
+      for (const item of visiveis) {
+        const li = document.createElement("li");
+        li.className = item.comprado ? "comprado" : "";
+        const rotulo = document.createElement("label");
+        const caixa = document.createElement("input");
+        caixa.type = "checkbox";
+        caixa.checked = item.comprado;
+        caixa.onchange = () => { item.comprado = caixa.checked; salvar(); };
+        const nome = document.createElement("span");
+        nome.textContent = item.nome;
+        rotulo.append(caixa, nome);
+        const apagar = document.createElement("button");
+        apagar.type = "button";
+        apagar.textContent = "Apagar";
+        apagar.setAttribute("aria-label", "Apagar " + item.nome);
+        apagar.onclick = () => { dados.itens = dados.itens.filter(i => i !== item); salvar(); };
+        li.append(rotulo, apagar);
+        ul.append(li);
+      }
+      secao.append(ul);
+    }
+    $("lista").append(secao);
   }
-
-  if (!itens.length) {
-    const vazio = criar("p", "A lista está vazia. Escreva o primeiro item acima.");
-    vazio.id = "vazio";
-    area.append(vazio);
-  }
-
-  $("resumo").textContent =
-    !itens.length ? "Nenhum item ainda" :
-    !faltam.length ? "Tudo comprado!" :
-    faltam.length === 1 ? "Falta 1 item" : "Faltam " + faltam.length + " itens";
+  $("vazio").hidden = $("lista").children.length > 0;
+  $("vazio").textContent = dados.itens.length
+    ? "Tudo comprado. Os itens estão ocultos."
+    : "Escreva o primeiro item acima e toque em Adicionar.";
 }
 
-// ===== Apagar, com opção de desfazer =====
-function remover(teste, mensagem) {
-  trocarLista(itens.filter(i => !teste(i)), mensagem);
-}
+for (const c of CATEGORIAS) $("categoria").add(new Option(c));
 
-function trocarLista(novaLista, mensagem) {
-  antesDeApagar = itens;
-  itens = novaLista;
-  atualizar();
-  $("avisoTexto").textContent = mensagem;
-  $("aviso").hidden = false;
-  clearTimeout(relogio);
-  relogio = setTimeout(esconderAviso, 7000);
-}
-
-function esconderAviso() {
-  clearTimeout(relogio);
-  $("aviso").hidden = true;
-  antesDeApagar = null;
-}
-
-$("desfazer").onclick = () => {
-  if (antesDeApagar) itens = antesDeApagar;
-  esconderAviso();
-  atualizar();
-};
-
-// ===== Janela de confirmação =====
-// Sem uma ação para confirmar, a janela serve só como mensagem.
-let acaoConfirmada = null;
-
-function perguntar(texto, textoSim, acao) {
-  acaoConfirmada = acao || null;
-  $("pergunta").textContent = texto;
-  $("botaoSim").textContent = textoSim || "";
-  $("botaoSim").hidden = !acao;
-  $("botaoNao").textContent = acao ? "Cancelar" : "Entendi";
-  $("confirmacao").showModal();
-}
-
-$("botaoNao").onclick = () => $("confirmacao").close();
-$("botaoSim").onclick = () => {
-  $("confirmacao").close();
-  acaoConfirmada();
-};
-
-// ===== Backup =====
-const contar = n => n === 1 ? "1 item" : n + " itens";
-
-$("fazerBackup").onclick = () => {
-  if (!itens.length) return perguntar("A lista está vazia. Não há nada para guardar no backup.");
-  const agora = new Date();
-  const dois = n => String(n).padStart(2, "0");
-  const dia = agora.getFullYear() + "-" + dois(agora.getMonth() + 1) + "-" + dois(agora.getDate());
-  const conteudo = JSON.stringify({ app: CHAVE, data: agora.toISOString(), itens: itens }, null, 2);
-  const link = criar("a");
-  link.href = URL.createObjectURL(new Blob([conteudo], { type: "application/json" }));
-  link.download = "backup-lista-compras-" + dia + ".json";
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-};
-
-$("restaurarBackup").onclick = () => $("arquivoBackup").click();
-
-$("arquivoBackup").onchange = async () => {
-  const arquivo = $("arquivoBackup").files[0];
-  if (!arquivo) return;
-  let lista;
-  try {
-    lista = lerBackup(await arquivo.text());
-  } catch (erro) {
-    lista = [];
-  }
-  $("arquivoBackup").value = ""; // permite escolher o mesmo arquivo outra vez
-  if (!lista.length) return perguntar("Este arquivo não é um backup da Lista de Compras. Nada foi alterado.");
-  perguntar(
-    itens.length
-      ? "Trocar a lista atual (" + contar(itens.length) + ") pela do backup (" + contar(lista.length) + ")?"
-      : "Recolocar a lista do backup (" + contar(lista.length) + ")?",
-    "Sim, restaurar",
-    () => trocarLista(lista, "Backup restaurado"));
-};
-
-// Confere o arquivo e aproveita só o que o app conhece
-function lerBackup(texto) {
-  const dados = JSON.parse(texto);
-  if (dados.app !== CHAVE) return [];
-  return dados.itens
-    .filter(i => i && typeof i.nome === "string" && i.nome.trim())
-    .map((i, n) => ({
-      id: Date.now() + "-" + n + "-" + Math.random().toString(36).slice(2),
-      nome: i.nome,
-      categoria: CATEGORIAS.includes(i.categoria) ? i.categoria : "Outros",
-      comprado: i.comprado === true
-    }));
-}
-
-// ===== Adicionar =====
-$("formulario").onsubmit = evento => {
-  evento.preventDefault();
+$("formulario").onsubmit = e => {
+  e.preventDefault();
   const nome = $("nome").value.trim();
   if (nome) {
-    itens.push({
-      id: Date.now() + "-" + Math.random().toString(36).slice(2),
-      nome: nome,
-      categoria: $("categoria").value,
-      comprado: false
-    });
-    fechadas = fechadas.filter(c => c !== $("categoria").value); // abre a categoria do item novo
-    $("nome").value = "";
-    esconderAviso();
-    atualizar();
+    const categoria = $("categoria").value;
+    dados.itens.push({ nome, categoria, comprado: false });
+    dados.fechadas = dados.fechadas.filter(c => c !== categoria);
+    salvar();
   }
+  $("nome").value = "";
   $("nome").focus();
 };
 
-// Se a lista estiver aberta em duas abas, uma acompanha a outra
-window.addEventListener("storage", () => { itens = carregar(CHAVE); fechadas = carregar(CHAVE_FECHADAS); esconderAviso(); desenhar(); });
+$("ocultar").onclick = () => { dados.ocultar = !dados.ocultar; salvar(); };
 
-// ===== Início =====
-$("categoria").append(...CATEGORIAS.map(c => new Option(c, c)));
-atualizar();
+$("limpar").onclick = () => {
+  const n = dados.itens.filter(i => i.comprado).length;
+  if (confirm(`Tirar da lista ${n === 1 ? "o item comprado" : `os ${n} itens comprados`}?`)) {
+    dados.itens = dados.itens.filter(i => !i.comprado);
+    salvar();
+  }
+};
+
+$("fazerBackup").onclick = () => {
+  const hoje = new Date();
+  const data = [hoje.getFullYear(), hoje.getMonth() + 1, hoje.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" }));
+  link.download = `backup-lista-compras-${data}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+};
+
+$("restaurarBackup").onclick = () => $("arquivo").click();
+
+$("arquivo").onchange = async () => {
+  const arquivo = $("arquivo").files[0];
+  if (!arquivo) return;
+  let novo = null;
+  try { novo = conferir(JSON.parse(await arquivo.text())); } catch (e) {}
+  $("arquivo").value = "";
+  if (!novo) { alert("Este arquivo não é um backup da lista de compras."); return; }
+  if (confirm(`O backup tem ${novo.itens.length} ${novo.itens.length === 1 ? "item" : "itens"}. Ele vai substituir a lista atual. Continuar?`)) {
+    dados = novo;
+    salvar();
+  }
+};
+
+mostrar();
 </script>
 </body>
 </html>
